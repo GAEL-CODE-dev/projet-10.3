@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Budget — Calculateur de budget personnel</title>
+  <meta name="description" content="Application de gestion de budget personnel : suivez vos revenus, vos dépenses et votre solde en temps réel, avec sauvegarde automatique dans votre navigateur.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2310182B'/%3E%3Cpath d='M27 62 L42 47 L54 57 L74 34' stroke='%2334D399' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="topbar__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/>
+          <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/>
+          <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>
+        </svg>
+      </span>
+      <span class="topbar__name">Mon Budget</span>
+    </div>
+    <p class="topbar__tagline">Vos finances, en un coup d'œil</p>
+  </header>
+
+  <main class="layout">
+
+    <h1 class="visually-hidden">Calculateur de budget personnel</h1>
+
+    <!-- SOLDE : élément le plus visible de la page -->
+    <section class="balance-card" aria-label="Solde total">
+      <div class="balance-card__glow" aria-hidden="true"></div>
+      <p class="balance-card__label">Solde total</p>
+      <p class="balance-card__amount" id="balanceAmount">0&nbsp;FCFA</p>
+      <div class="balance-card__stats">
+        <div class="stat stat--income">
+          <span class="stat__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+              <polyline points="16 7 22 7 22 13"/>
+            </svg>
+          </span>
+          <div>
+            <p class="stat__label">Total revenus</p>
+            <p class="stat__value" id="totalIncome">+0&nbsp;FCFA</p>
+          </div>
+        </div>
+        <div class="stat stat--expense">
+          <span class="stat__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/>
+              <polyline points="16 17 22 17 22 11"/>
+            </svg>
+          </span>
+          <div>
+            <p class="stat__label">Total dépenses</p>
+            <p class="stat__value" id="totalExpense">-0&nbsp;FCFA</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULAIRE -->
+    <section class="panel form-panel" aria-labelledby="form-title">
+      <h2 id="form-title" class="panel__title">
+        <span class="panel__title-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        </span>
+        Nouvelle opération
+      </h2>
+
+      <form id="operationForm" class="operation-form" novalidate>
+        <div class="field">
+          <label for="libelle">Libellé</label>
+          <input type="text" id="libelle" name="libelle" placeholder="Ex. Salaire, Courses…" autocomplete="off">
+          <p class="field__error" id="libelleError" role="alert"></p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="montant">Montant (FCFA)</label>
+            <div class="input-prefix">
+              <span aria-hidden="true">FCFA</span>
+              <input type="number" id="montant" name="montant" min="1" step="1" placeholder="0" inputmode="numeric">
+            </div>
+            <p class="field__error" id="montantError" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <span class="field__label-static">Type d'opération</span>
+            <div class="type-toggle" role="radiogroup" aria-label="Type d'opération">
+              <button type="button" class="type-btn type-btn--income is-active" id="typeIncomeBtn" role="radio" aria-checked="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                Revenu
+              </button>
+              <button type="button" class="type-btn type-btn--expense" id="typeExpenseBtn" role="radio" aria-checked="false">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+                Dépense
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit">
+          <svg class="btn-submit__icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          Ajouter l'opération
+        </button>
+      </form>
+    </section>
+
+    <!-- HISTORIQUE -->
+    <aside class="panel history-panel" aria-labelledby="history-title">
+      <div class="history-panel__header">
+        <h2 id="history-title" class="panel__title">
+          <span class="panel__title-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/>
+              <path d="M3 3v5h5"/>
+              <path d="M12 7v5l4 2"/>
+            </svg>
+          </span>
+          Historique
+        </h2>
+        <span class="history-count" id="historyCount">0 opération</span>
+      </div>
+
+      <div id="historyList" class="history-list">
+        <!-- Rempli dynamiquement par script.js -->
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <span class="empty-state__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/>
+            <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+          </svg>
+        </span>
+        <p class="empty-state__title">Aucune opération pour le moment</p>
+        <p class="empty-state__text">Ajoutez votre premier revenu ou votre première dépense pour commencer à suivre votre budget.</p>
+      </div>
+    </aside>
+
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
